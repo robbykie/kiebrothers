@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kie Brothers Creative Agency — New site coming soon</title>
+<meta name="description" content="Kie Brothers Creative Agency is rebuilding — a new stronger focus and higher quality work. Stay tuned.">
+<link rel="icon" type="image/jpeg" href="kiebrothers-logo.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --yellow: #FFD24F;
+    --yellow-deep: #F2BE2A;
+    --ink: #2B2B2B;
+    --white: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body { height: 100%; }
+
+  body {
+    background: var(--yellow);
+    color: var(--ink);
+    font-family: "Space Grotesk", system-ui, sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  /* ---------- Header ---------- */
+  header {
+    display: flex;
+    justify-content: center;
+    padding: clamp(1.5rem, 4vw, 2.5rem) 1.5rem 0;
+  }
+
+  .logo {
+    width: clamp(150px, 30vw, 220px);
+    height: auto;
+    display: block;
+  }
+
+  /* ---------- Hero ---------- */
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem 1.5rem 3rem;
+    max-width: 60rem;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .eyebrow {
+    font-weight: 700;
+    font-size: clamp(0.7rem, 1.6vw, 0.85rem);
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    padding: 0.5em 1.2em;
+    margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+    opacity: 0;
+    animation: rise 0.7s ease forwards;
+  }
+
+  h1 {
+    font-family: "Anton", "Space Grotesk", sans-serif;
+    font-size: clamp(3rem, 11vw, 7.5rem);
+    line-height: 0.95;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    opacity: 0;
+    animation: rise 0.7s ease 0.15s forwards;
+  }
+
+  h1 .outline {
+    color: transparent;
+    -webkit-text-stroke: 2.5px var(--ink);
+  }
+
+  .lede {
+    margin-top: clamp(1.5rem, 4vw, 2.25rem);
+    font-size: clamp(1rem, 2.4vw, 1.25rem);
+    font-weight: 500;
+    line-height: 1.6;
+    max-width: 34em;
+    opacity: 0;
+    animation: rise 0.7s ease 0.3s forwards;
+  }
+
+  .stamp {
+    margin-top: clamp(2rem, 5vw, 3rem);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75em;
+    background: var(--ink);
+    color: var(--yellow);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: clamp(0.8rem, 1.8vw, 0.95rem);
+    padding: 0.9em 1.6em;
+    border-radius: 4px;
+    transform: rotate(-1.5deg);
+    opacity: 0;
+    animation: rise 0.7s ease 0.45s forwards;
+  }
+
+  .dot {
+    width: 0.6em;
+    height: 0.6em;
+    border-radius: 50%;
+    background: var(--yellow);
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .stamp { animation-name: rise-tilt; }
+  @keyframes rise-tilt {
+    from { opacity: 0; transform: translateY(18px) rotate(-1.5deg); }
+    to   { opacity: 1; transform: translateY(0) rotate(-1.5deg); }
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50%      { transform: scale(0.55); opacity: 0.6; }
+  }
+
+  /* ---------- Marquee ---------- */
+  .marquee {
+    background: var(--ink);
+    color: var(--yellow);
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 0.85rem 0;
+    border-top: 4px solid var(--ink);
+  }
+
+  .marquee-track {
+    display: inline-flex;
+    gap: 0;
+    animation: scroll 22s linear infinite;
+  }
+
+  .marquee span {
+    font-family: "Anton", sans-serif;
+    font-size: clamp(0.95rem, 2.2vw, 1.15rem);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    padding-right: 2.5rem;
+  }
+
+  .marquee .leaf { color: var(--white); }
+
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* ---------- Footer ---------- */
+  footer {
+    background: var(--ink);
+    color: var(--white);
+    text-align: center;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    padding: 1rem 1.5rem 1.4rem;
+    opacity: 0.9;
+  }
+
+  /* ---------- Accessibility ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    .eyebrow, h1, .lede, .stamp { animation: none; opacity: 1; }
+    .marquee-track { animation: none; }
+    .dot { animation: none; }
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+</style>
+</head>
+<body>
+
+  <header>
+    <img class="logo" src="kiebrothers-logo.jpeg" alt="Kie Brothers logo">
+  </header>
+
+  <main>
+    <p class="eyebrow">Creative Agency</p>
+    <h1>Something<br><span class="outline">stronger</span><br>is coming</h1>
+    <p class="lede">
+      We're rebuilding our website from the ground up — a sharper focus,
+      higher quality work, and better services for you. The new
+      Kie Brothers experience is on its way.
+    </p>
+    <div class="stamp"><span class="dot"></span> Stay tuned</div>
+  </main>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>New focus <span class="leaf">✦</span> Stronger work <span class="leaf">✦</span> Coming soon <span class="leaf">✦</span> Kie Brothers <span class="leaf">✦</span> New focus <span class="leaf">✦</span> Stronger work <span class="leaf">✦</span> Coming soon <span class="leaf">✦</span> Kie Brothers <span class="leaf">✦</span></span>
+      <span>New focus <span class="leaf">✦</span> Stronger work <span class="leaf">✦</span> Coming soon <span class="leaf">✦</span> Kie Brothers <span class="leaf">✦</span> New focus <span class="leaf">✦</span> Stronger work <span class="leaf">✦</span> Coming soon <span class="leaf">✦</span> Kie Brothers <span class="leaf">✦</span></span>
+    </div>
+  </div>
+
+  <footer>© 2026 Kie Brothers Creative Agency</footer>
+
+</body>
+</html>
